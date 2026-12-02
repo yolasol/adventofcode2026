@@ -1,7 +1,7 @@
 from collections import Counter
 
 # get the data (program)
-with open("day2_test.txt") as f:
+with open("day2_input.txt") as f:
     program = f.read()
 
 # set the waypoints (w)
@@ -9,11 +9,7 @@ waypoints = "roygbv"
 
 # get the distance between two points in a set of waypoints
 def get_distance(current: str, upcoming: str, w: str) -> int:
-    distance = (w.index(upcoming) - w.index(current)) % len(w) # cycle around at however many waypoints there are
-    if distance == 0: # 0 is a complete cycle
-        return len(w)
-
-    return distance
+    return (w.index(upcoming) - w.index(current) - 1) % len(w) + 1
 
 # get total distance travelled
 def get_total_distance(instructions, w):
